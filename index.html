@@ -1,0 +1,139 @@
+
+<!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NYEIN AI TRANSLATOR</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#0b1220;color:white;
+ font-family:Arial,sans-serif;padding:18px;
+}
+header{text-align:center;padding:20px 0}
+.logo{font-size:35px;color:#65d6c4;font-weight:bold}
+h1{font-size:23px;margin:8px}
+p{color:#aab6c8;font-size:14px}
+.card{
+ background:#172438;border:1px solid #293c55;
+ border-radius:16px;padding:17px;margin:15px 0;
+}
+h3{margin-top:0;color:#65d6c4}
+button{
+ background:#65d6c4;color:#071521;
+ border:0;padding:13px;border-radius:10px;
+ font-weight:bold;width:100%;margin-top:10px;
+}
+select,textarea,input{
+ width:100%;padding:13px;margin:8px 0;
+ border-radius:9px;border:1px solid #34465e;
+ background:#0d1726;color:white;
+}
+textarea{height:110px}
+video{width:100%;margin-top:12px;border-radius:12px}
+.small{font-size:12px;color:#9eacc1}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">N AI</div>
+<h1>NYEIN AI TRANSLATOR</h1>
+<p>AI Video Translation Studio</p>
+</header>
+
+<div class="card">
+<h3>🎬 Upload Video</h3>
+<input type="file" id="videoFile" accept="video/*">
+<video id="preview" controls style="display:none"></video>
+<p class="small">သင့်ဖုန်းထဲက Video ကို ရွေးချယ်ပါ။</p>
+</div>
+
+<div class="card">
+<h3>🌐 Language Translation</h3>
+<label>Original Language</label>
+<select id="source">
+<option value="auto">Auto Detect</option>
+<option>English</option>
+<option>Korean</option>
+<option>Japanese</option>
+<option>Chinese</option>
+<option>Thai</option>
+</select>
+
+<label>Translate To</label>
+<select id="target">
+<option>Myanmar</option>
+<option>English</option>
+<option>Korean</option>
+<option>Japanese</option>
+<option>Chinese</option>
+<option>Thai</option>
+</select>
+
+<button onclick="translateVideo()">
+Translate Video
+</button>
+<p id="status" class="small"></p>
+</div>
+
+<div class="card">
+<h3>📝 Subtitle Editor</h3>
+<textarea id="subtitle" placeholder="ဘာသာပြန်ထားတဲ့ စာတန်းကို ဒီမှာထည့်ပါ..."></textarea>
+<button onclick="downloadSRT()">Download Subtitle (SRT)</button>
+</div>
+
+<div class="card">
+<h3>🔊 AI Myanmar Voice</h3>
+<textarea id="voiceText" placeholder="အသံထွက်ဖတ်စေချင်တဲ့ စာသားထည့်ပါ..."></textarea>
+<button onclick="speakText()">Preview Voice</button>
+<p class="small">Browser မှာ မြန်မာအသံ မရှိပါက အသံထွက်မရနိုင်ပါ။</p>
+</div>
+
+<footer style="text-align:center;padding:20px">
+<p>© 2026 NYEIN AI TRANSLATOR</p>
+<p class="small">Powered by NYEIN HUB</p>
+</footer>
+
+<script>
+const fileInput=document.getElementById("videoFile");
+const preview=document.getElementById("preview");
+
+fileInput.addEventListener("change",function(){
+ const file=this.files[0];
+ if(!file)return;
+ preview.src=URL.createObjectURL(file);
+ preview.style.display="block";
+});
+
+function translateVideo(){
+ document.getElementById("status").textContent=
+ "AI Translation API ချိတ်ဆက်ရန် လိုအပ်နေပါသေးသည်။";
+}
+
+function downloadSRT(){
+ const text=document.getElementById("subtitle").value;
+ if(!text){alert("Subtitle စာသားထည့်ပါ");return;}
+ const blob=new Blob(["\ufeff"+text],{type:"text/plain;charset=utf-8"});
+ const link=document.createElement("a");
+ link.href=URL.createObjectURL(blob);
+ link.download="nyein-subtitle.srt";
+ link.click();
+ URL.revokeObjectURL(link.href);
+}
+
+function speakText(){
+ const text=document.getElementById("voiceText").value;
+ if(!text){alert("စာသားထည့်ပါ");return;}
+ if(!window.speechSynthesis){
+ alert("ဒီ Browser မှာ Voice မရနိုင်ပါ");return;
+ }
+ const speech=new SpeechSynthesisUtterance(text);
+ speech.lang="my-MM";
+ window.speechSynthesis.speak(speech);
+}
+</script>
+
+</body>
+</html>
